@@ -1,0 +1,9 @@
+solitu is now installed!
+
+To find out about your newly configured system, run:
+
+  $ helm status {{ .Release.Name }}
+
+To test your new Solitu service, forward the ports: the Analyzer publishes a service at port 8080. To use the Analyzer, you first need to forward this port to your local IP address:
+
+  $ kubectl port-forward -n solitu $(kubectl get pod -n solitu -l app=demo-solitu-analyzer -o jsonpath='{.items[0].metadata.name}') 8080:8080

@@ -1,0 +1,24 @@
+{
+    "name": "Solitu Anonymizer",
+    "build": {
+        "dockerfile": "../../solitu-anonymizer/Dockerfile.dev",
+        "context": "../../solitu-anonymizer"
+    },
+    "workspaceMount": "source=${localWorkspaceFolder}/solitu-anonymizer,target=/workspace,type=bind",
+    "workspaceFolder": "/workspace",
+    "onCreateCommand": [
+    "poetry",
+    "install",
+    "--no-interaction"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+requests>=2.32.4
+pytest
+-e ../solitu-analyzer[langextract]
+-e ../solitu-anonymizer
